@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+
+{% block title %}Locations{% endblock %}
+
+{% block content %}
+    <style>
+        body {
+            background: linear-gradient(135deg, beige, #eef2f7);
+        }
+        .location-card {
+    min-height: 520px; /* или колку ти одговара */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.card-body {
+    padding: 1.5rem;
+    background: #fff;
+    height: 470px; /* фиксна висина */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.description {
+    color: darkslategray;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+        .travel-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: #2b2d42;
+            letter-spacing: 1px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .travel-title::after {
+            content: "";
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            bottom: -8px;
+            left: 20%;
+            background: linear-gradient(90deg, sandybrown, saddlebrown);
+            border-radius: 2px;
+        }
+
+        .location-card {
+            position: relative;
+            border: none;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: transform 0.5s ease, box-shadow 0.4s ease;
+            background: #ffffff;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .location-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .location-image {
+            height: 240px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .location-card:hover .location-image {
+            transform: scale(1.1);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.6));
+            display: flex;
+            align-items: end;
+            justify-content: start;
+            padding: 1rem 1.25rem;
+        }
+
+        .overlay-title {
+            color: white;
+            font-weight: 600;
+            font-size: 1.3rem;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            background: #fff;
+        }
+
+        .description {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        iframe {
+            border-radius: 1rem;
+        }
+
+        .btn-experience {
+            background: linear-gradient(90deg, darkslategrey, seagreen);
+            border: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn-experience:hover {
+            background: linear-gradient(90deg, forestgreen, darkolivegreen);
+            transform: scale(1.05);
+        }
+
+        .btn-map {
+            border: 1px solid #dee2e6;
+            color: #343a40;
+        }
+
+        .btn-map:hover {
+            background-color: #f1f3f5;
+        }
+
+        .map-container iframe {
+            border-radius: 1rem;
+            width: 100%;
+            height: 200px;
+            border: 0;
+        }
+    </style>
+
+    <div class="container py-5">
+        <h2 class="travel-title mb-5 text-center">
+            📍 Locations in {{ city.name }}
+        </h2>
+
+        {% if user.is_superuser %}
+ <div class="text-center mb-4">
+    <a href="{% url 'add_location' %}" class="btn btn-success px-4 py-2 rounded-pill shadow-sm" style="font-weight: 500;">
+      ➕ Add Location
+    </a>
+  </div>        {% endif %}
+    
+    
+
+        {% if wiki_info %}
+            <div class="mb-4 p-4 rounded shadow-sm"
+                 style="background: linear-gradient(135deg, #fffbe6, #ffffff); border-left: 6px solid #f9c74f;">
+                <div class="d-flex align-items-center">
+                    {% if wiki_info.image %}
+                        <img src="{{ wiki_info.image }}" alt="{{ wiki_info.title }}" class="me-3 rounded"
+                             style="width: 80px; height: 80px; object-fit: cover;">
+                    {% endif %}
+                    <div>
+                        <h5 class="fw-bold mb-1">📘 {{ wiki_info.title }}</h5>
+                        <p class="mb-0 text-muted">{{ wiki_info.description }}</p>
+                    </div>
+                </div>
+                <p class="mt-3">{{ wiki_info.extract }}</p>
+            </div>
+        {% else %}
+            <p>No Wikipedia info available.</p>
+        {% endif %}
+
+        {% if locations %}
+            <div class="row g-4">
+                {% for location in locations %}
+                    <div class="col-md-6 col-lg-4">
+                        <div class="location-card">
+                            <div class="position-relative">
+                                <img src="{{ location.image.url }}"
+                                     alt="{{ location.name }}"
+                                     class="location-image">
+                                <div class="image-overlay">
+                                    <h5 class="overlay-title">{{ location.name }}</h5>
+                                </div>
+                            </div>
+
+                            <div class="card-body">
+                                <p class="description">{{ location.description|truncatewords:25 }}</p>
+                                <p class="mb-3"><strong>Type:</strong> {{ location.get_category_display }}</p>
+
+                                {% if location.latitude and location.longitude %}
+                                    <div class="map-container mb-3">
+                                        <iframe
+                                            src="https://www.google.com/maps?q={{ location.latitude }},{{ location.longitude }}&hl=en&z=10&output=embed"
+                                            allowfullscreen>
+                                        </iframe>
+                                    </div>
+                                {% endif %}
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <a href="{% url 'experience_list' location.id %}"
+                                       class="btn btn-experience btn-sm rounded-pill px-3">
+                                        ✨ Experiences
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center text-muted mt-5">No locations available for this city.</p>
+        {% endif %}
+    </div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}My Tours{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h2 class="mb-4">📌 My Tours</h2>
+
+  <h4>🛠️ Created by Me</h4>
+  {% for tour in created_tours %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>{{ tour.name }}</h5>
+        <p>{{ tour.start_date }} – {{ tour.end_date }}</p>
+        <a href="{% url 'tour_detail' tour.id %}" class="btn btn-outline-primary">Details</a>
+      </div>
+    </div>
+  {% empty %}
+    <p>You haven't created any tours.</p>
+  {% endfor %}
+
+  <h4 class="mt-5">👥 Tours I've Joined</h4>
+  {% for tour in joined_tours %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>{{ tour.name }}</h5>
+        <p>{{ tour.start_date }} – {{ tour.end_date }}</p>
+        <a href="{% url 'tour_detail' tour.id %}" class="btn btn-outline-primary">Details</a>
+      </div>
+    </div>
+  {% empty %}
+    <p>You haven't joined any tours.</p>
+  {% endfor %}
+</div>
+{% endblock %}

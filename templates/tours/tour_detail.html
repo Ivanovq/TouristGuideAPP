@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ tour.name }}{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <h2>{{ tour.name }}</h2>
+  <p>{{ tour.description }}</p>
+  <p><strong>Date:</strong> {{ tour.start_date }} – {{ tour.end_date }}</p>
+  <p><strong>Max Participants:</strong> {{ tour.max_participants }}</p>
+  <p><strong>Created by:</strong> {{ tour.created_by.username }}</p>
+
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'register_for_tour' tour.id %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-success">✅ Register</button>
+    </form>
+  {% else %}
+    <p><a href="{% url 'login' %}">Log in</a> to register for this tour.</p>
+  {% endif %}
+</div>
+{% endblock %}

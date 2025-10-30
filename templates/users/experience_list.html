@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Experiences{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">🧑‍💬 Experiences for {{ location.name }}</h2>
+    <a href="{% url 'add_experience' location.id %}" class="btn btn-outline-success">
+      ➕ Add Experience
+    </a>
+  </div>
+
+  {% for exp in experiences %}
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <a href="{% url 'public_profile' exp.user.id %}" class="fw-semibold text-decoration-none text-dark">
+            👤 {{ exp.user.username }}
+          </a>
+          <small class="text-muted">{{ exp.created_at|date:"d.m.Y H:i" }}</small>
+        </div>
+        <p class="card-text mb-2">{{ exp.comment }}</p>
+        <p class="mb-0"><strong>Rating:</strong> ⭐ {{ exp.rating }}/5</p>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-center text-muted">There are no experiences for this location yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

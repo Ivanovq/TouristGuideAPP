@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<style>
+  body {
+    background-color: #f9fafb;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #dff9fb, #e0f7fa 30%, #f1f8ff);
+    padding: 4rem 1.5rem;
+    border-radius: 1.25rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .hero h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #004d40;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: #444;
+    max-width: 650px;
+    margin: 0 auto;
+  }
+
+  .btn-group {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border-radius: 50px;
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .feature-section {
+    margin-top: 2rem;
+  }
+
+.feature-card img {
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+  filter: brightness(0.95);
+  transition: filter 0.3s ease;
+}
+
+.feature-card:hover img {
+  filter: brightness(1);
+}
+
+
+
+  .feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+  }
+
+  .feature-card img {
+    height: 140px;
+    object-fit: cover;
+    width: 100%;
+    filter: brightness(0.95);
+    transition: filter 0.3s ease;
+  }
+
+  .feature-card:hover img {
+    filter: brightness(1);
+  }
+
+  .feature-card .card-body {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .feature-card .card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.75rem;
+  }
+
+  .feature-card .card-text {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .btn-sm {
+    font-weight: 600;
+  }
+</style>
+
+<div class="hero">
+  <h1>🌍 Welcome to Tourist Guide</h1>
+  <p class="lead">Discover Southeastern Macedonia — cities, culture, and tours that will make your journey unforgettable.</p>
+</div>
+
+<div class="container feature-section">
+  <div class="row g-4">
+    <div class="col-sm-12 col-md-6 col-lg-4">
+      <div class="card feature-card">
+        <img src="../../media/cities.png" alt="Cities">
+        <div class="card-body">
+          <h5 class="card-title">Discover Unique Cities</h5>
+          <p class="card-text">From Strumica to Gevgelija — explore history, culture, and local charm at your own pace.</p>
+          <a href="{% url 'city_list' %}" class="btn btn-outline-success btn-sm">Explore Cities</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-12 col-md-6 col-lg-4">
+      <div class="card feature-card">
+        <img src="../../media/tours.jpg" alt="Tours">
+        <div class="card-body">
+          <h5 class="card-title">Join a Guided Tour</h5>
+          <p class="card-text">Plan your next adventure or join group tours curated by local experts.</p>
+          <a href="{% url 'tour_list' %}" class="btn btn-outline-primary btn-sm">View Tours</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-sm-12 col-md-6 col-lg-4">
+      <div class="card feature-card">
+        <img src="../../media/tourres.webp" alt="My Tours">
+        <div class="card-body">
+          <h5 class="card-title">Your Booked Tours</h5>
+          <p class="card-text">See the tours you've joined and keep track of your upcoming adventures.</p>
+          {% if user.is_authenticated %}
+            <a href="{% url 'my_tours' %}" class="btn btn-outline-dark btn-sm">Go to My Tours</a>
+          {% else %}
+            <a href="{% url 'login' %}" class="btn btn-outline-secondary btn-sm">Log In to View</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

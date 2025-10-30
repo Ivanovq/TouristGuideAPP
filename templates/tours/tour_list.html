@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Tours{% endblock %}
+{% block content %}
+    <h2 class="mb-4 text-center">🗺️ Available Tours</h2>
+    {% for tour in tours %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ tour.name }}</h5>
+                <p class="card-text">{{ tour.description|truncatewords:30 }}</p>
+                <p><strong>Date:</strong> {{ tour.start_date }} – {{ tour.end_date }}</p>
+                <p><strong>Max Participants:</strong> {{ tour.max_participants }}</p>
+                <p>Registered: {{ tour.tourregistration_set.count }}</p>
+                <p><strong>Created by:</strong> {{ tour.created_by.username }}</p>
+
+                {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'register_for_tour' tour.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success">✅ Register</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline-primary">Log in to register</a>
+                {% endif %}
+            </div>
+        </div>
+    {% empty %}
+        <p class="text-center">There are no active tours at the moment.</p>
+    {% endfor %}
+{% endblock %}

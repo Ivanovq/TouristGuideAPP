@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Experiences by {{ viewed_user.username }}{% endblock %}
+{% block content %}
+<h2 class="mb-4 text-center">👤 {{ viewed_user.username }}</h2>
+<div class="container">
+  {% if experiences %}
+    {% for exp in experiences %}
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5>{{ exp.location.name }}</h5>
+          <p>{{ exp.comment }}</p>
+          <p>⭐ Rating: {{ exp.rating }}/5</p>
+          <small class="text-muted">{{ exp.created_at|date:"d.m.Y H:i" }}</small>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="text-center">No experiences posted yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

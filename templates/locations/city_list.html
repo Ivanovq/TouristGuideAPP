@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% block title %}Cities{% endblock %}
+
+{% block content %}
+    <style>
+        body {
+            background: linear-gradient(135deg, beige, #eef2f7);
+        }
+
+        .city-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            text-align: center;
+            color: #2b2d42;
+            letter-spacing: 1px;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .city-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            width: 80px;
+            height: 4px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, sandybrown, saddlebrown);
+            border-radius: 2px;
+        }
+
+        .city-card {
+            border: none;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+        }
+
+        .city-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .city-image {
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .city-card:hover .city-image {
+            transform: scale(1.07);
+        }
+
+        .city-body {
+            padding: 1.5rem;
+        }
+
+        .city-description {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .map-container iframe,
+        .weather-widget iframe {
+            border-radius: 1rem;
+            width: 100%;
+            height: 200px;
+            border: 0;
+        }
+
+        .btn-explore {
+            background: linear-gradient(90deg, darkslategrey, seagreen);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .btn-explore:hover {
+            transform: scale(1.05);
+            background: linear-gradient(90deg, forestgreen, darkolivegreen);
+        }
+    </style>
+
+    <div class="container py-5">
+        <h2 class="city-title">🏙️ Cities in the Region</h2>
+
+        {% if user.is_superuser %}
+  <div class="text-center mb-4">
+    <a href="{% url 'add_city' %}" class="btn btn-success px-4 py-2 rounded-pill shadow-sm" style="font-weight: 500;">
+      ➕ Add New City
+    </a>
+  </div>
+{% endif %}
+
+
+        <div class="row g-4">
+            {% for city in cities %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="city-card">
+                        <img src="{{ city.image.url }}" alt="{{ city.name }}" class="city-image w-100">
+
+                        <div class="city-body">
+                            <h5 class="fw-bold mb-2">{{ city.name }}</h5>
+                            <p class="city-description">{{ city.description|truncatewords:20 }}</p>
+
+                            {% if city.latitude and city.longitude %}
+                              <div class="map-container mb-3">
+                                <iframe
+                                  src="https://www.google.com/maps?q={{ city.latitude }},{{ city.longitude }}&hl=en&z=14&output=embed"
+                                  allowfullscreen>
+                                </iframe>
+                              </div>
+                            {% endif %}
+
+                            {% if city.weather.temperature %}
+                              <div class="weather-widget mb-3 p-3 rounded shadow-sm" style="background: linear-gradient(135deg, #e0f7fa, #ffffff); border-left: 6px solid #00bcd4;">
+                                <div class="d-flex align-items-center justify-content-between">
+                                  <div>
+                                    <h6 class="mb-1 fw-bold text-primary">🌤️ Weather Forecast</h6>
+                                    <p class="mb-0 text-muted">Temperature: <strong>{{ city.weather.temperature }}°C</strong></p>
+                                    <p class="mb-0 text-muted">Wind Speed: <strong>{{ city.weather.windspeed }} km/h</strong></p>
+                                    <p class="mb-0 text-muted">Direction: <strong>{{ city.weather.winddirection }}°</strong></p>
+                                  </div>
+                                  <div style="font-size: 2.5rem;">☀️</div>
+                                </div>
+                              </div>
+                            {% else %}
+                              <div class="weather-widget mb-3 p-3 rounded bg-light border text-muted">
+                                ⛅ No forecast available for this city.
+                              </div>
+                            {% endif %}
+
+                            <div class="d-flex justify-content-center">
+                                <a href="{% url 'location_list' city.id %}" class="btn btn-explore px-4 py-2">
+                                    🔍 Explore
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
